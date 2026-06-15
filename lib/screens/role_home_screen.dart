@@ -6,9 +6,11 @@ import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/big_action_button.dart';
 import '../widgets/role_badge.dart';
-import 'ar_camera_screen.dart';
+import 'ar_experience_screen.dart';
+import 'qr_scanner_screen.dart';
 import 'discovery_log_screen.dart';
 import 'station_map_screen.dart';
+import 'team_setup_screen.dart';
 
 class RoleHomeScreen extends StatefulWidget {
   const RoleHomeScreen({super.key});
@@ -18,6 +20,18 @@ class RoleHomeScreen extends StatefulWidget {
 }
 
 class _RoleHomeScreenState extends State<RoleHomeScreen> {
+  void _returnToRoleSelection(BuildContext context) {
+    context.read<GameProvider>().leaveRoleHome();
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+      return;
+    }
+    navigator.pushReplacement(
+      MaterialPageRoute<void>(builder: (_) => const TeamSetupScreen()),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -33,6 +47,11 @@ class _RoleHomeScreenState extends State<RoleHomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Rol seçimine dön',
+          onPressed: () => _returnToRoleSelection(context),
+        ),
         title: Text(game.teamName),
         actions: [
           Padding(
@@ -77,14 +96,23 @@ class _RoleHomeScreenState extends State<RoleHomeScreen> {
               if (role == CrewRole.biyolog) _BiologistPanel(game: game),
               const SizedBox(height: 16),
               BigActionButton(
-                label: 'AR Kamera',
-                subtitle: 'İşaretçiyi tara, balıkları keşfet',
-                icon: Icons.camera_alt,
+                label: 'QR Tara → AR Keşif',
+                subtitle: 'QR ile istasyon aç, ARCore/ARKit ile 3D balık',
+                icon: Icons.qr_code_scanner,
                 color: AppColors.coral,
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(builder: (_) => const ArCameraScreen()),
-                ),
+                onPressed: () {
+                  if (game.activeStation != null) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(builder: (_) => const ArExperienceScreen()),
+                    );
+                  } else {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(builder: (_) => const QrScannerScreen()),
+                    );
+                  }
+                },
               ),
               const SizedBox(height: 12),
               BigActionButton(

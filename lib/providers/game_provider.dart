@@ -90,6 +90,11 @@ class GameProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Rol seçim ekranına dönerken AR oturumunu temizler (rol/takım kalır).
+  void leaveRoleHome() {
+    clearActiveStation();
+  }
+
   Future<bool> discoverFish(FishSpecies fish) async {
     if (sessionId == null || playerRole == null) return false;
     final d = DiscoveredFish(

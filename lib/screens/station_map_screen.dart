@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
+import 'ar_experience_screen.dart';
 
 class StationMapScreen extends StatelessWidget {
   const StationMapScreen({super.key});
@@ -45,11 +46,13 @@ class StationMapScreen extends StatelessWidget {
                       icon: const Icon(Icons.play_arrow, color: AppColors.sand),
                       onPressed: () async {
                         await game.activateStationById(s.id);
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('${s.title} AR moduna hazır — kameraya git!')),
-                          );
-                        }
+                        if (!context.mounted) return;
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => const ArExperienceScreen(),
+                          ),
+                        );
                       },
                     ),
             ),
