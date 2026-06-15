@@ -46,9 +46,9 @@
 ### Geliştirme Ekibi
 | İsim | Rol |
 |------|-----|
-| Cihan | Proje Lideri / Flutter Geliştirici |
-| — | AR Entegrasyonu |
-| — | UI/UX Tasarım |
+| Mustafa Cihan İncir| Proje Lideri / Flutter Geliştirici |
+|Mustafa Cihan İncir | AR Entegrasyonu |
+| Metahan Muşul | UI/UX Tasarım |
 
 ### Uygulama İçi Mürettebat Rolleri
 
@@ -361,3 +361,7 @@ MIT License — Kaynak kodu açıktır, serbestçe kullanılabilir ve geliştiri
 
 *Yazılım Mühendisliğinde Güncel Konular — Haziran 2026*  
 *GitHub: [github.com/Cihan9946/Guncel_Konular_411](https://github.com/Cihan9946/Guncel_Konular_411)*
+
+
+# 220541068 Mustafa Cihan İncir
+# 220541024 Metehan Muşul
