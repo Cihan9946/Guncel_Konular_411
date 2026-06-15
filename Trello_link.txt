@@ -1,0 +1,9 @@
+Proje Yönetim Panosu — Trello
+==============================
+
+Trello Board URL:
+https://trello.com/b/gF6UowlI/guncel-konular-dersi
+
+Ders: Yazılım Mühendisliğinde Güncel Konular
+Proje: Derin Deniz Altı Mürettebatı — Mobil Akvaryum AR Eğitim Oyunu
+GitHub: https://github.com/Cihan9946/Guncel_Konular_411

@@ -18,6 +18,20 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
   CrewRole? _selectedRole;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final game = context.read<GameProvider>();
+      if (game.teamName.isNotEmpty) {
+        _nameController.text = game.teamName;
+      }
+      if (game.playerRole != null) {
+        setState(() => _selectedRole = game.playerRole);
+      }
+    });
+  }
+
+  @override
   void dispose() {
     _nameController.dispose();
     super.dispose();
@@ -33,7 +47,7 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
     final game = context.read<GameProvider>();
     await game.startTeam(_nameController.text, _selectedRole!);
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(
+    Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const RoleHomeScreen()),
     );
   }

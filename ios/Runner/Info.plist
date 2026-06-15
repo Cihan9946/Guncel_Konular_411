@@ -44,7 +44,11 @@
 	<key>io.flutter.embedded_views_preview</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Akvaryumdaki balıkları AR ile keşfetmek için kamera gerekir.</string>
+	<string>ARCore/ARKit ile akvaryum balıklarını göstermek için kamera gerekir.</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arkit</string>
+	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
